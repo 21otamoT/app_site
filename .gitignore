@@ -1,0 +1,26 @@
+# OS固有のファイル
+.DS_Store
+Thumbs.db
+*.log
+
+# エディタの設定ファイル
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+
+# Node.js関連
+node_modules/
+npm-debug.log
+package-lock.json
+yarn.lock
+
+# その他のビルド・一時ファイル
+dist/
+build/
+*.tmp
+.env
+.env.local
