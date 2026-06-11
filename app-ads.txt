@@ -1,12 +1,1 @@
-# app-ads.txt
-# このファイルはGoogle AdMob広告審査のために必要です。
-# ドメイン取得後、あなたのサイトのルートに配置してください。
-# 例: https://yourdomain.com/app-ads.txt
-#
-# 【設定手順】
-# 1. Google AdMob にログインし、あなたのパブリッシャーIDを確認する
-#    （例: pub-XXXXXXXXXXXXXXXX）
-# 2. 下の YOUR_PUBLISHER_ID の部分を実際のIDに置き換える
-# 3. このファイルをサイトのルートに配置する（例: /app-ads.txt）
-
 google.com, pub-5154731842866483, DIRECT, f08c47fec0942fa0
