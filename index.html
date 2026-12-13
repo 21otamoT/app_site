@@ -7,17 +7,32 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <div class="orbits" aria-hidden="true">
+      <div class="system">
+        <div class="orbit o1"></div>
+        <div class="orbit o2"></div>
+        <div class="orbit o3"></div>
+        <div class="orbit o4"></div>
+      </div>
+    </div>
     <header class="hero">
       <div class="container">
         <h1 class="hero-title" aria-label="yukihiro">
-          <span style="--i:0">y</span><span style="--i:1">u</span><span style="--i:2">k</span><span style="--i:3">i</span><span style="--i:4">h</span><span style="--i:5">i</span><span style="--i:6">r</span><span style="--i:7">o</span>
+          <span style="--i: 0">y</span><span style="--i: 1">u</span
+          ><span style="--i: 2">k</span><span style="--i: 3">i</span
+          ><span style="--i: 4">h</span><span style="--i: 5">i</span
+          ><span style="--i: 6">r</span><span style="--i: 7">o</span>
         </h1>
         <p class="hero-sub">あなたの日常をスマートにするアプリたち</p>
       </div>
     </header>
 
     <main class="container">
-      <section class="carousel" aria-roledescription="carousel" aria-label="アプリ紹介">
+      <section
+        class="carousel"
+        aria-roledescription="carousel"
+        aria-label="アプリ紹介"
+      >
         <div class="track" tabindex="0">
           <article class="slide t-mono">
             <div class="slide-text">
@@ -26,16 +41,22 @@
               <p>直感的に使える、超シンプルなTodo管理アプリ。</p>
               <a href="./mono/mono.html" class="pill">詳細を見る</a>
             </div>
-            <div class="slide-icon"><img src="./mono/icon.png" alt="mono icon" /></div>
+            <div class="slide-icon">
+              <img src="./mono/icon.png" alt="mono icon" />
+            </div>
           </article>
           <article class="slide t-fridge">
             <div class="slide-text">
               <small>冷蔵庫管理</small>
               <h2>FridgeManager</h2>
               <p>無駄を削ぎ落とした、あなたのための冷蔵庫管理アプリ。</p>
-              <a href="./FridgeManager/fridgemanager.html" class="pill">詳細を見る</a>
+              <a href="./FridgeManager/fridgemanager.html" class="pill"
+                >詳細を見る</a
+              >
             </div>
-            <div class="slide-icon"><img src="./FridgeManager/icon.png" alt="FridgeManager icon" /></div>
+            <div class="slide-icon">
+              <img src="./FridgeManager/icon.png" alt="FridgeManager icon" />
+            </div>
           </article>
           <article class="slide t-speed">
             <div class="slide-text">
@@ -44,7 +65,9 @@
               <p>直感的！超高速トランプゲーム！</p>
               <a href="./speed/speed.html" class="pill">詳細を見る</a>
             </div>
-            <div class="slide-icon"><img src="./speed/icon.png" alt="speed icon" /></div>
+            <div class="slide-icon">
+              <img src="./speed/icon.png" alt="speed icon" />
+            </div>
           </article>
         </div>
         <div class="controls">
@@ -102,33 +125,68 @@
       const dots = [...carousel.querySelectorAll(".dots button")];
       const count = dots.length;
       const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      let cur = -1, timer;
+      let cur = -1,
+        timer;
 
       function mark(n) {
         if (n === cur) return;
         cur = n;
         dots.forEach((d, k) => {
           d.classList.remove("active");
-          if (k === n) { void d.offsetWidth; d.classList.add("active"); }
+          if (k === n) {
+            void d.offsetWidth;
+            d.classList.add("active");
+          }
         });
       }
       function go(n) {
         n = (n + count) % count;
-        track.scrollTo({ left: n * track.clientWidth, behavior: still ? "auto" : "smooth" });
+        track.scrollTo({
+          left: n * track.clientWidth,
+          behavior: still ? "auto" : "smooth",
+        });
         mark(n);
       }
       function play() {
         clearInterval(timer);
         if (!still) timer = setInterval(() => go(cur + 1), 5000);
       }
-      track.addEventListener("scroll", () => mark(Math.round(track.scrollLeft / track.clientWidth)));
-      dots.forEach((d, k) => d.addEventListener("click", () => { go(k); play(); }));
-      carousel.querySelector(".prev").addEventListener("click", () => { go(cur - 1); play(); });
-      carousel.querySelector(".next").addEventListener("click", () => { go(cur + 1); play(); });
+      track.addEventListener("scroll", () =>
+        mark(Math.round(track.scrollLeft / track.clientWidth)),
+      );
+      dots.forEach((d, k) =>
+        d.addEventListener("click", () => {
+          go(k);
+          play();
+        }),
+      );
+      carousel.querySelector(".prev").addEventListener("click", () => {
+        go(cur - 1);
+        play();
+      });
+      carousel.querySelector(".next").addEventListener("click", () => {
+        go(cur + 1);
+        play();
+      });
       ["mouseenter", "focusin", "touchstart"].forEach((e) =>
-        carousel.addEventListener(e, () => { carousel.classList.add("paused"); clearInterval(timer); }, { passive: true }));
+        carousel.addEventListener(
+          e,
+          () => {
+            carousel.classList.add("paused");
+            clearInterval(timer);
+          },
+          { passive: true },
+        ),
+      );
       ["mouseleave", "focusout"].forEach((e) =>
-        carousel.addEventListener(e, () => { carousel.classList.remove("paused"); const n = cur; cur = -1; mark(n); play(); }));
+        carousel.addEventListener(e, () => {
+          carousel.classList.remove("paused");
+          const n = cur;
+          cur = -1;
+          mark(n);
+          play();
+        }),
+      );
       if (still) carousel.classList.add("static");
       mark(0);
       play();
