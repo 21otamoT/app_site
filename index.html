@@ -17,7 +17,50 @@
     </header>
 
     <main class="container">
-      <section class="category">
+      <section class="carousel" aria-roledescription="carousel" aria-label="アプリ紹介">
+        <div class="track" tabindex="0">
+          <article class="slide t-mono">
+            <div class="slide-text">
+              <small>タスク管理</small>
+              <h2>mono</h2>
+              <p>直感的に使える、超シンプルなTodo管理アプリ。</p>
+              <a href="./mono/mono.html" class="pill">詳細を見る</a>
+            </div>
+            <div class="slide-icon"><img src="./mono/icon.png" alt="mono icon" /></div>
+          </article>
+          <article class="slide t-fridge">
+            <div class="slide-text">
+              <small>冷蔵庫管理</small>
+              <h2>FridgeManager</h2>
+              <p>無駄を削ぎ落とした、あなたのための冷蔵庫管理アプリ。</p>
+              <a href="./FridgeManager/fridgemanager.html" class="pill">詳細を見る</a>
+            </div>
+            <div class="slide-icon"><img src="./FridgeManager/icon.png" alt="FridgeManager icon" /></div>
+          </article>
+          <article class="slide t-speed">
+            <div class="slide-text">
+              <small>トランプゲーム</small>
+              <h2>speed</h2>
+              <p>直感的！超高速トランプゲーム！</p>
+              <a href="./speed/speed.html" class="pill">詳細を見る</a>
+            </div>
+            <div class="slide-icon"><img src="./speed/icon.png" alt="speed icon" /></div>
+          </article>
+        </div>
+        <div class="controls">
+          <div class="dots">
+            <button aria-label="monoを表示"></button>
+            <button aria-label="FridgeManagerを表示"></button>
+            <button aria-label="speedを表示"></button>
+          </div>
+          <div class="arrows">
+            <button class="prev" aria-label="前へ">←</button>
+            <button class="next" aria-label="次へ">→</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="category first">
         <h2>タスク管理・効率化</h2>
         <a href="./mono/mono.html" class="row t-mono">
           <img src="./mono/icon.png" alt="mono icon" />
@@ -53,5 +96,42 @@
     <footer>
       <p>&copy; 2026 yukihiro. All rights reserved.</p>
     </footer>
+    <script>
+      const carousel = document.querySelector(".carousel");
+      const track = carousel.querySelector(".track");
+      const dots = [...carousel.querySelectorAll(".dots button")];
+      const count = dots.length;
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let cur = -1, timer;
+
+      function mark(n) {
+        if (n === cur) return;
+        cur = n;
+        dots.forEach((d, k) => {
+          d.classList.remove("active");
+          if (k === n) { void d.offsetWidth; d.classList.add("active"); }
+        });
+      }
+      function go(n) {
+        n = (n + count) % count;
+        track.scrollTo({ left: n * track.clientWidth, behavior: still ? "auto" : "smooth" });
+        mark(n);
+      }
+      function play() {
+        clearInterval(timer);
+        if (!still) timer = setInterval(() => go(cur + 1), 5000);
+      }
+      track.addEventListener("scroll", () => mark(Math.round(track.scrollLeft / track.clientWidth)));
+      dots.forEach((d, k) => d.addEventListener("click", () => { go(k); play(); }));
+      carousel.querySelector(".prev").addEventListener("click", () => { go(cur - 1); play(); });
+      carousel.querySelector(".next").addEventListener("click", () => { go(cur + 1); play(); });
+      ["mouseenter", "focusin", "touchstart"].forEach((e) =>
+        carousel.addEventListener(e, () => { carousel.classList.add("paused"); clearInterval(timer); }, { passive: true }));
+      ["mouseleave", "focusout"].forEach((e) =>
+        carousel.addEventListener(e, () => { carousel.classList.remove("paused"); const n = cur; cur = -1; mark(n); play(); }));
+      if (still) carousel.classList.add("static");
+      mark(0);
+      play();
+    </script>
   </body>
 </html>
