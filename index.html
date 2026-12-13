@@ -7,51 +7,46 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header>
+    <header class="hero">
       <div class="container">
-        <h1>yukihiro</h1>
-        <p>あなたの日常をスマートにするアプリたち</p>
+        <h1 class="hero-title" aria-label="yukihiro">
+          <span style="--i:0">y</span><span style="--i:1">u</span><span style="--i:2">k</span><span style="--i:3">i</span><span style="--i:4">h</span><span style="--i:5">i</span><span style="--i:6">r</span><span style="--i:7">o</span>
+        </h1>
+        <p class="hero-sub">あなたの日常をスマートにするアプリたち</p>
       </div>
     </header>
 
     <main class="container">
-      <section class="category-section">
-        <h2>📁 タスク管理・効率化</h2>
-        <div class="app-grid">
-          <div class="app-card">
-            <div class="app-icon">
-              <img src="./mono/icon.png" alt="mono icon" />
-            </div>
+      <section class="category">
+        <h2>タスク管理・効率化</h2>
+        <a href="./mono/mono.html" class="row t-mono">
+          <img src="./mono/icon.png" alt="mono icon" />
+          <div>
             <h3>mono</h3>
             <p>直感的に使える、超シンプルなTodo管理アプリ。</p>
-            <a href="./mono/mono.html" class="btn">詳細を見る</a>
           </div>
-
-          <div class="app-card">
-            <div class="app-icon">
-              <img src="./FridgeManager/icon.png" alt="FridgeManager icon" />
-            </div>
+          <span class="go">詳細を見る</span>
+        </a>
+        <a href="./FridgeManager/fridgemanager.html" class="row t-fridge">
+          <img src="./FridgeManager/icon.png" alt="FridgeManager icon" />
+          <div>
             <h3>FridgeManager</h3>
             <p>無駄を削ぎ落とした、あなたのための冷蔵庫管理アプリ。</p>
-            <a href="./FridgeManager/fridgemanager.html" class="btn"
-              >詳細を見る</a
-            >
           </div>
-        </div>
+          <span class="go">詳細を見る</span>
+        </a>
       </section>
 
-      <section class="category-section">
-        <h2>🎮 ゲーム・娯楽</h2>
-        <div class="app-grid">
-          <div class="app-card">
-            <div class="app-icon">
-              <img src="./speed/icon.png" alt="speed icon" />
-            </div>
+      <section class="category">
+        <h2>ゲーム・娯楽</h2>
+        <a href="./speed/speed.html" class="row t-speed">
+          <img src="./speed/icon.png" alt="speed icon" />
+          <div>
             <h3>speed</h3>
             <p>直感的！超高速トランプゲーム！</p>
-            <a href="./speed/speed.html" class="btn">詳細を見る</a>
           </div>
-        </div>
+          <span class="go">詳細を見る</span>
+        </a>
       </section>
     </main>
 
